@@ -31,9 +31,9 @@ jobs:
     - name: Run Playwright tests
       run: npx playwright test
       env:
-        BASE_URL: ${{ secrets.BASE_URL }}
-        USERNAME: ${{ secrets.USERNAME }}
-        PASSWORD: ${{ secrets.PASSWORD }}
+        BASE_URL: https://www.saucedemo.com
+        USERNAME: standard_user
+        PASSWORD: secret_sauce
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
