@@ -6,7 +6,7 @@ test("Login and verify dashboard", async ({ page }) => {
 	const loginPage = new LoginPage(page);
 	const dashboard = new DashboardPage(page);
 
-	await loginPage.navigate();
+	await page.goto('/');
 	await loginPage.login("standard_user", "secret_sauce");
 	await expect(page).toHaveURL(/inventory.html/);
 	await expect(dashboard.titleHeader).toBeVisible();
